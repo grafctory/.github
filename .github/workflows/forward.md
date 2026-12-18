@@ -43,6 +43,9 @@ The automatic `GITHUB_TOKEN` cannot write to organisation-level Projects. A dedi
 changes. The reusable workflow mints a fresh installation token per run; nothing long-lived is stored beyond the App's
 private key.
 
+The same App also acts for the [monitor](monitor.md) workflow. On top of the project permission, the monitor needs
+`Contents: read` and `Issues: read and write` on every repository, as it reads manifests and files upgrade issues.
+
 ## Adding a repository
 
 Add `.github/workflows/forward.yml`:

@@ -1,0 +1,11 @@
+{
+  "shared": [
+    "typescript",
+    "typedoc",
+    "vite",
+    "vitest"
+  ],
+  "pinned": [
+    "@types/node"
+  ]
+}
