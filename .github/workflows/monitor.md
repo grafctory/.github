@@ -49,13 +49,14 @@ the run fails before it files any Task, whether for that dependency or for any o
 |-------------------|--------------------|---------------------------------------------------------------|
 | `shared`          | `monitor.json`     | Dependencies whose Tasks are filed in `.root`                 |
 | `pinned`          | `monitor.json`     | Dependencies held on purpose, such as those following Node.js |
-| `FORWARD_APP_ID`  | org **variable**   | GitHub App client id, shared with [forward](forward.md)       |
-| `FORWARD_APP_KEY` | org **secret**     | GitHub App private key, shared with [forward](forward.md)     |
+| `MONITOR_APP_ID`  | repo **variable**  | Client id of the `grafctory-monitor` GitHub App               |
+| `MONITOR_APP_KEY` | repo **secret**    | Private key of the `grafctory-monitor` GitHub App             |
 
 The monitor never flags a `pinned` dependency, whatever range it declares. Listing a dependency there is unrelated to an
 exact version pin in a manifest, which the monitor skips anyway along with every non-range specifier.
 
-The `grafctory-forward` App needs `Contents: read` and `Issues: read and write` on every repository.
+The `grafctory-monitor` App holds `Contents: read` and `Issues: read and write` on every repository, and nothing else.
+Its variable and secret are set on this repository alone, so no other workflow can mint its token.
 
 > [!NOTE]
 > Keep `shared` in step with the Foundational Tooling references in the `.claude/CLAUDE.md` of `.root`. Leave out any
@@ -76,7 +77,7 @@ GH_TOKEN=$(gh auth token) node .github/workflows/monitor.mjs --dry-run
 
 | Symptom                                        | Likely cause                                                        |
 |------------------------------------------------|---------------------------------------------------------------------|
-| Run fails at "Generate app token"              | `FORWARD_APP_ID` / `FORWARD_APP_KEY` not visible to this repository |
+| Run fails at "Generate app token"              | `MONITOR_APP_ID` / `MONITOR_APP_KEY` not set on this repository     |
 | Run fails with `unexpected <403>`              | App lacks `Contents: read` or `Issues: read and write`              |
 | Run fails with `exceeded label length`         | Dependency name too long for a `dep:*` label                        |
 | Run fails with `unsupported workspace pattern` | A `workspaces` entry uses more than plain path segments and `*`     |

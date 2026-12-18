@@ -44,8 +44,8 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ vars.FORWARD_APP_ID }}
-          private-key: ${{ secrets.FORWARD_APP_KEY }}
+          client-id: ${{ vars.MONITOR_APP_ID }}
+          private-key: ${{ secrets.MONITOR_APP_KEY }}
           owner: grafctory
 
       # Scheduled runs carry no inputs, so only a dispatch can ask for a dry run
